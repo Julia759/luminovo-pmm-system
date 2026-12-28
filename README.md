@@ -1,2 +1,21 @@
-# luminovo-pmm-system
-Market radar and product marketing system for electronics supply chains.
+# Luminovo Market Radar
+
+A public-source monitor for electronics supply chains and Luminovo's EMS quoting and OEM procurement context. It uses transparent keyword rules, **not an LLM**. ACT prompts human review, WATCH indicates related context, and IGNORE means no configured keywords matched. Pipeline effects are hypotheses, never established results. Human judgments and overrides belong separately from original logs.
+
+## Setup and run (about 10 minutes)
+
+1. Clone the repository and install Python 3.10 or later; there are no third-party dependencies or API keys.
+2. Run `python -m unittest discover -s tests -v`.
+3. Run `python radar/run_radar.py` from the repository root. The first run writes `radar/logs/YYYY-MM-DD.json` and `.md` for the current UTC day. A second run on the same UTC date preserves those files and exits.
+4. Review source status, original links, reasons and hypotheses in the Markdown file. Commit both logs if running locally. Record your judgments separately.
+5. On GitHub, enable Actions if prompted. **Daily Market Radar** runs at 08:00 UTC and supports Actions → Daily Market Radar → Run workflow → main. Check the run and both files after it completes. Scheduled runs can be delayed or disabled by GitHub.
+
+For an isolated test, create a JSON array with objects containing `title`, `url`, and timezone-aware `published` (ISO 8601), optionally `source` and `summary`, then run `python radar/run_radar.py --input path/to/items.json`. Test output is timestamped under ignored `radar/test-runs/`; only items dated today UTC and no later than the actual run are included. Tests never create live logs.
+
+## Sources and limitations
+
+`sources.json` lists Evertiq's publicly listed RSS feed, EMSNOW's public podcast RSS feed, CalcuQuote's public company page, and the BOM Connector public product page from its distributor. The pages are checked for visible-text changes: the first successful fetch establishes a baseline; later changes are observed at run time, not asserted to be newly published. Page changes can reflect navigation or formatting; inspect the original. This is not a comprehensive competitor news feed. No historical changes are inferred on the first run.
+
+Feeds may be unavailable, block automated clients, contain stale, missing or timezone-free dates, or omit relevant stories. RSS entries are selected by original publication timestamp on the current UTC date, no later than run time; consequently a scheduled 08:00 run misses stories published later that UTC day. Failures, empty results and undated counts are recorded; an empty day is not proof of no news. URLs are deduplicated against earlier live logs after removing query strings and fragments, which may conflate distinct URLs. Keyword rules lack context, can miss synonyms or produce false positives, and cannot assess impact. Verify sources and exercise independent judgment.
+
+Logs are immutable: if either file already exists the run does nothing. If a run fails between creating the two files, preserve the surviving file and investigate manually; do not fabricate or silently replace it. Concurrent workflow runs are serialized; a competing external push can make a rebase/push fail safely and needs investigation. If all sources fail, logs still document the failure rather than implying successful coverage. Real evidence requires separate actual run days; test output does not count.
