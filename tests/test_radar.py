@@ -12,9 +12,9 @@ import run_radar as r
 
 class RadarTests(unittest.TestCase):
     def test_classification(self):
-        self.assertEqual(r.classify({'title': 'CalcuQuote launch'})[0], 'ACT')
-        self.assertIn('Hypothesis', r.classify({'title': 'Component shortage'})[2])
-        self.assertEqual(r.classify({'title': 'Semiconductor news'})[0], 'WATCH')
+        self.assertEqual(r.classify({'title': 'CalcuQuote launch'})[0], 'WATCH')
+        self.assertIn('Hypothesis', r.classify({'title': 'Germany electronics manufacturing services factory expansion'})[2])
+        self.assertEqual(r.classify({'title': 'electronics manufacturing services news'})[0], 'WATCH')
         self.assertEqual(r.classify({'title': 'Local weather'})[0], 'IGNORE')
 
     def test_fixture_and_chronology(self):
@@ -52,6 +52,7 @@ class RadarTests(unittest.TestCase):
             temp = Path(d)
             script = temp / 'run_radar.py'
             script.write_text(Path(r.__file__).read_text())
+            (temp / 'rules-v2.json').write_text((Path(r.__file__).parent / 'rules-v2.json').read_text())
             now = datetime.now(timezone.utc).isoformat()
             fixture = temp / 'input.json'
             fixture.write_text(json.dumps([{'title': 'CalcuQuote launch', 'url': 'https://example.com/a?x=1', 'published': now}, {'title': 'Duplicate', 'url': 'https://example.com/a?x=2', 'published': now}]))

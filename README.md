@@ -12,6 +12,8 @@ A public-source monitor for electronics supply chains and Luminovo's EMS quoting
 
 For an isolated test, create a JSON array with objects containing `title`, `url`, and timezone-aware `published` (ISO 8601), optionally `source` and `summary`, then run `python radar/run_radar.py --input path/to/items.json`. Test output is timestamped under ignored `radar/test-runs/`; only items dated today UTC and no later than the actual run are included. Tests never create live logs.
 
+The current keyword configuration, evidence requirements, public rationale and baseline-to-v2 decisions are documented in [radar/RULES.md](radar/RULES.md).
+
 ## Sources and limitations
 
 `sources.json` lists Evertiq's publicly listed RSS feed, EMSNOW's public podcast RSS feed, CalcuQuote's public company page, and the BOM Connector public product page from its distributor. The pages are checked for visible-text changes: the first successful fetch establishes a baseline; later changes are observed at run time, not asserted to be newly published. Page changes can reflect navigation or formatting; inspect the original. This is not a comprehensive competitor news feed. No historical changes are inferred on the first run.
