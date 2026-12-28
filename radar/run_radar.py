@@ -25,19 +25,63 @@ def canonical(url):
     return urlunsplit((p.scheme.lower(), p.netloc.lower(), p.path.rstrip('/'), '', ''))
 
 
+def matches(text, terms):
+    # Unicode word boundaries keep SAP out of unrelated words; punctuation aliases still work.
+    return [term for term in terms if re.search(r'(?<!\w)' + re.escape(term) + r'(?!\w)', text, re.IGNORECASE)]
+
+
+def assess(item):
+    rules = json.loads((ROOT / 'rules-v2.json').read_text(encoding='utf-8'))
+    text = (item.get('title', '') + ' ' + item.get('summary', '')).casefold()
+    context = matches(text, rules['context'])
+    direct = matches(text, rules['competitors'])
+    guarded = matches(text, rules['guarded_competitors']) if context else []
+    ems = matches(text, rules['ems_buyers'])
+    oem = matches(text, rules['oem_buyers'])
+    guarded_buyers = matches(text, rules['guarded_buyers']) if context else []
+    events = matches(text, rules['events'])
+    global_terms = matches(text, rules['global_terms'])
+    impact_terms = matches(text, rules['impact_terms'])
+    ecosystem = matches(text, rules['ecosystem'])
+    geography = [region for region, terms in rules['regions'].items() if matches(text, terms)]
+    if re.search(r'(?<!\w)US(?!\w)', item.get('title', '') + ' ' + item.get('summary', '')) and 'US' not in geography:
+        geography.append('US')
+    geo_evidence = {region: matches(text, rules['regions'][region]) for region in geography}
+    if 'US' in geography and not geo_evidence['US']:
+        geo_evidence['US'] = ['US']
+    evidence = {'competitors': direct + guarded, 'ems_buyer_terms': ems, 'oem_buyer_terms': oem,
+                'contextual_buyer_terms': guarded_buyers, 'electronics_context': context,
+                'ecosystem': ecosystem, 'triggers': events, 'geography': geo_evidence,
+                'global_terms': global_terms, 'explicit_impact_terms': impact_terms}
+    relevant = bool(direct or guarded or ems or oem or guarded_buyers)
+    segment = 'EMS and OEM electronics buyers' if direct or guarded else ('EMS electronics manufacturers' if ems else 'OEM electronics hardware buyers')
+    # Parent/group names need electronics context AND an event even to count as a competitor.
+    if guarded and not direct and not events:
+        relevant = bool(ems or oem or guarded_buyers)
+    if item.get('observed_change'):
+        label, reason, move, effect = 'WATCH', 'Page text changed; no substantive announcement has been verified.', None, None
+    elif not relevant:
+        label, reason, move, effect = 'IGNORE', 'No supported competitor or target-buyer signal; ecosystem names alone do not qualify.', None, None
+    elif not events or not geography or (global_terms and not impact_terms):
+        label, reason, move, effect = 'WATCH', 'Relevant signal lacks a concrete trigger, explicit target-market geography, or explicit impact language for a global event; review the original.', None, None
+    else:
+        label = 'ACT'
+        reason = 'Target buyer or competitor, concrete trigger, and explicit target-market terms matched; verify their relationship in the original.'
+        if direct or guarded:
+            move = 'Within 7 days, review the announcement and update the EMS/OEM competitor battlecard and sales objection talk track.'
+        elif ems:
+            move = 'Within 7 days, review the affected EMS manufacturer and prepare a targeted outbound prospect brief about its quoting or costing needs.'
+        else:
+            move = 'Within 7 days, equip sales to ask affected OEM electronics buyers about the cited component, cost, or compliance risk.'
+        effect = 'Hypothesis: a relevant follow-up could improve engagement with qualified prospects or influence pipeline; the source does not establish an outcome.'
+    return {'classification': label, 'reason': reason, 'possible_effect': effect,
+            'proposed_move': move, 'target_segment': segment if relevant else None,
+            'rule_version': rules['version'], 'matched_signals': evidence}
+
+
 def classify(item):
-    text = (item.get('title', '') + ' ' + item.get('summary', '')).lower()
-    competitor = any(x in text for x in ('calcuquote', 'circuitbyte', 'bom connector'))
-    if competitor:
-        return 'ACT', 'Named competitor or product mentioned; review the original for relevance.', 'Hypothesis: a competitor announcement could change positioning in active EMS evaluations.'
-    words = ('shortage', 'lead time', 'tariff', 'supply disruption', 'acquisition', 'factory closure')
-    hits = [w for w in words if w in text]
-    if hits:
-        return 'ACT', 'Potential supply-chain or market trigger: ' + ', '.join(hits), 'Hypothesis: affected EMS or OEM buyers may revisit quoting or procurement tools, creating or delaying opportunities.'
-    hits = [w for w in ('electronics', 'semiconductor', 'manufacturing', 'procurement', 'supply chain', 'ems', 'component') if re.search(r'\b' + re.escape(w) + r'\b', text)]
-    if hits:
-        return 'WATCH', 'Related market topic: ' + ', '.join(hits), None
-    return 'IGNORE', 'No configured market or competitor keywords found.', None
+    result = assess(item)
+    return result['classification'], result['reason'], result['possible_effect']
 
 
 def timestamp(value):
@@ -144,7 +188,9 @@ def render(report):
     if not report['items']: lines.append('No new qualifying items found. Source failures may make this incomplete.')
     for item in report['items']:
         lines += [f"### {item['classification']}: {item['title']}", '', f"- Source: {item['source']} | Timestamp: {item['published']}", f"- URL: {item['url']}", f"- Reason: {item['reason']}"]
+        if item.get('proposed_move'): lines.append('- Proposed move: ' + item['proposed_move'])
         if item.get('possible_effect'): lines.append('- Possible effect on leads or pipeline: ' + item['possible_effect'])
+        lines.append('- Rules: ' + item['rule_version'] + ' | Matched evidence: ' + json.dumps(item['matched_signals'], ensure_ascii=False))
         lines.append('')
     return '\n'.join(lines) + '\n'
 
@@ -176,9 +222,9 @@ def main():
         if key in seen and not item.get('observed_change'): continue
         seen.add(key)
         item = dict(item); item.setdefault('source', 'custom input')
-        item['classification'], item['reason'], item['possible_effect'] = classify(item)
+        item.update(assess(item))
         items.append(item)
-    report = {'date': date, 'run_at': now.isoformat(), 'mode': 'test' if args.input else 'live', 'method': 'rule-based keywords; no LLM', 'limitations': LIMITATION, 'sources': statuses, 'items': items, 'page_hashes': pages}
+    report = {'date': date, 'run_at': now.isoformat(), 'mode': 'test' if args.input else 'live', 'method': 'rule-based keywords; no LLM', 'rule_version': '2.0', 'limitations': LIMITATION, 'sources': statuses, 'items': items, 'page_hashes': pages}
     dest.mkdir(parents=True, exist_ok=True)
     json_path, md_path = dest / (stem + '.json'), dest / (stem + '.md')
     # Exclusive creation prevents a concurrent or later run from replacing history.
