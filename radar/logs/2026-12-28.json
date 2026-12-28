@@ -1,0 +1,79 @@
+{
+  "date": "2026-12-28",
+  "run_at": "2026-12-28T18:17:36.898252+00:00",
+  "mode": "live",
+  "method": "rule-based keywords; no LLM",
+  "limitations": "Keyword rules use titles and short summaries, miss context and may misclassify; check original sources and make human judgments. RSS coverage is not exhaustive; undated items are excluded. Page changes are observations, not publication dates.",
+  "sources": [
+    {
+      "source": "Evertiq",
+      "status": "ok",
+      "entries": 10,
+      "today": 4,
+      "undated_or_invalid": 0
+    },
+    {
+      "source": "EMSNOW podcast",
+      "status": "ok",
+      "entries": 0,
+      "today": 0,
+      "undated_or_invalid": 0
+    },
+    {
+      "source": "CalcuQuote",
+      "status": "ok",
+      "page_state": "baseline"
+    },
+    {
+      "source": "CircuitByte BOM Connector",
+      "status": "ok",
+      "page_state": "baseline"
+    }
+  ],
+  "items": [
+    {
+      "title": "Indian electric two-wheeler startup Bounce raises $27 million",
+      "url": "https://evertiq.com/news/2026-12-28-indian-electric-two-wheeler-startup-bounce-raises-27-million",
+      "published": "Mon, 28 Dec 2026 11:00:00 GMT",
+      "summary": "The equity round was led by Sofina and included a strategic investment from Eicher Motors and participation from Razor Capital and existing investors Accel and B Capital.",
+      "source": "Evertiq",
+      "classification": "IGNORE",
+      "reason": "No configured market or competitor keywords found.",
+      "possible_effect": null
+    },
+    {
+      "title": "Siemens collaborates with GF to deliver production-ready MRAM testing",
+      "url": "https://evertiq.com/design/2026-12-28-siemens-collaborates-with-gf-to-deliver-production-ready-mram-testing",
+      "published": "Mon, 28 Dec 2026 09:30:00 GMT",
+      "summary": "The collaboration brings together GF’s process technology and Siemens’ DFT software to support the transition from evaluation to practical implementation in automotive, industrial and AI-driven applications.",
+      "source": "Evertiq",
+      "classification": "IGNORE",
+      "reason": "No configured market or competitor keywords found.",
+      "possible_effect": null
+    },
+    {
+      "title": "LG expands automotive software collaboration with Google",
+      "url": "https://evertiq.com/design/2026-12-28-lg-expands-automotive-software-collaboration-with-google",
+      "published": "Mon, 28 Dec 2026 07:00:00 GMT",
+      "summary": "LG Electronics is drawing on its automotive development and system integration expertise to implement these features, while Google is providing the technical support needed for its software and services to operate on LG’s platforms.",
+      "source": "Evertiq",
+      "classification": "WATCH",
+      "reason": "Related market topic: electronics",
+      "possible_effect": null
+    },
+    {
+      "title": "SK hynix completes development, begins mass production of HBM4E",
+      "url": "https://evertiq.com/news/2026-12-28-sk-hynix-completes-development-begins-mass-production-of-hbm4e",
+      "published": "Mon, 28 Dec 2026 05:20:00 GMT",
+      "summary": "Building on the high-volume manufacturing and quality management expertise built across prior HBM generations, the company plans to scale volume of HBM4E in line with future customer demand.",
+      "source": "Evertiq",
+      "classification": "WATCH",
+      "reason": "Related market topic: manufacturing",
+      "possible_effect": null
+    }
+  ],
+  "page_hashes": {
+    "https://www.elisaindustriq.com/calcuquote/who-we-are": "3f73f276042e61e483f1d3e2d1fc12fcfd3eb1be2ea7e5accd67c2d82e708a7f",
+    "https://www.innofour.com/solutions/manufacturing/bom-connnector/": "e55b12ffd01bbb3b713e0c5ccd1c2be8a9f946bd9c6d6de1f21addbaafb63851"
+  }
+}
