@@ -15,6 +15,12 @@ class CompetitorSources(unittest.TestCase):
             items,status,_=r.collect(sources,datetime(2026,12,29,8,tzinfo=timezone.utc),{})
         self.assertEqual([s['status'] for s in status],['error','ok'])
         self.assertEqual(items[0]['url'],'https://www.youtube.com/watch?v=abc')
+    def test_youtube_identity_preserved(self):
+        a = r.canonical('https://www.youtube.com/watch?v=abc&feature=share')
+        b = r.canonical('https://www.youtube.com/watch?v=xyz')
+        self.assertNotEqual(a,b)
+        self.assertEqual(a,'https://www.youtube.com/watch?v=abc')
+
     def test_page_change_remains_watch(self):
         source={'name':'Product','type':'page','url':'https://example.test'}
         with patch.object(r,'fetch',return_value=b'<p>'+b'new text '*30+b'</p>'):
