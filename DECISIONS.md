@@ -7,4 +7,6 @@ I shipped Day 1 fast as a baseline to start the 5-day clock and observe real-tim
 1. Added German/DACH buying terms and Elisa Industriq and CircuitByte's product modules (BC-QUOTE/BC-LINK).
 2. Separated ERP/distributors as ecosystem signals instead of competitors, and required a concrete 7-day sales or marketing move for `ACT`.
 
-Day 2 (29 Dec): The stricter rules correctly ignored all 4 items, but only one source (Evertiq) delivered news, and the EMSNOW podcast feed returned nothing. With so little input, the radar could go all five days without a single ACT or WATCH decision to judge. From Day 3 I replaced the podcast with EMSNOW news and added Supply Chain Dive and the German source Elektronikpraxis, because Luminovo's main markets are DACH and the US.
+## Market radar: Day 2 to Day 3 (29 December 2026)
+
+The stricter rules correctly ignored all 4 items, but only one source (Evertiq) delivered news, and the EMSNOW podcast feed returned nothing. With so little input, the radar could go all five days without a single ACT or WATCH decision to judge. From Day 3 I replaced the podcast with EMSNOW news and added Supply Chain Dive and the German source Elektronikpraxis, because Luminovo's main markets are DACH and the US.
