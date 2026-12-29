@@ -1,0 +1,150 @@
+{
+  "date": "2026-12-29",
+  "run_at": "2026-12-29T16:09:32.501186+00:00",
+  "mode": "live",
+  "method": "rule-based keywords; no LLM",
+  "rule_version": "2.0",
+  "limitations": "Keyword rules use titles and short summaries, miss context and may misclassify; check original sources and make human judgments. RSS coverage is not exhaustive; undated items are excluded. Page changes are observations, not publication dates.",
+  "sources": [
+    {
+      "source": "Evertiq",
+      "status": "ok",
+      "entries": 10,
+      "today": 4,
+      "undated_or_invalid": 0
+    },
+    {
+      "source": "EMSNOW podcast",
+      "status": "ok",
+      "entries": 0,
+      "today": 0,
+      "undated_or_invalid": 0
+    },
+    {
+      "source": "CalcuQuote",
+      "status": "ok",
+      "page_state": "unchanged"
+    },
+    {
+      "source": "CircuitByte BOM Connector",
+      "status": "ok",
+      "page_state": "unchanged"
+    }
+  ],
+  "items": [
+    {
+      "title": "QphoX raises €25M to connect and scale quantum computers",
+      "url": "https://evertiq.com/news/2026-12-29-qphox-raises-25m-to-connect-and-scale-quantum-computers",
+      "published": "Tue, 29 Dec 2026 11:00:00 GMT",
+      "summary": "The Dutch company is commercialising an optical interconnect product in which a device called a quantum transducer enables quantum processors to connect through optical links. This increases computational power with less heat, physical footprint and expense while reducing the downtime of monolithic systems.",
+      "source": "Evertiq",
+      "classification": "IGNORE",
+      "reason": "No supported competitor or target-buyer signal; ecosystem names alone do not qualify.",
+      "possible_effect": null,
+      "proposed_move": null,
+      "target_segment": null,
+      "rule_version": "2.0",
+      "matched_signals": {
+        "competitors": [],
+        "ems_buyer_terms": [],
+        "oem_buyer_terms": [],
+        "contextual_buyer_terms": [],
+        "electronics_context": [],
+        "ecosystem": [],
+        "triggers": [],
+        "geography": {},
+        "global_terms": [],
+        "explicit_impact_terms": []
+      }
+    },
+    {
+      "title": "Constl raises $60M to expand AI-ready network infrastructure in India",
+      "url": "https://evertiq.com/news/2026-12-29-constl-raises-60m-to-expand-ai-ready-network-infrastructure-in-india",
+      "published": "Tue, 29 Dec 2026 09:00:00 GMT",
+      "summary": "The partnership brings together Constl’s network infrastructure capabilities and customer-centric approach with 360 ONE Asset’s extensive experience in supporting high-growth businesses through their scale-up journeys along with its understanding of AI infrastructure.",
+      "source": "Evertiq",
+      "classification": "IGNORE",
+      "reason": "No supported competitor or target-buyer signal; ecosystem names alone do not qualify.",
+      "possible_effect": null,
+      "proposed_move": null,
+      "target_segment": null,
+      "rule_version": "2.0",
+      "matched_signals": {
+        "competitors": [],
+        "ems_buyer_terms": [],
+        "oem_buyer_terms": [],
+        "contextual_buyer_terms": [],
+        "electronics_context": [],
+        "ecosystem": [],
+        "triggers": [
+          "partnership"
+        ],
+        "geography": {},
+        "global_terms": [],
+        "explicit_impact_terms": []
+      }
+    },
+    {
+      "title": "Qnity Electronics enters agreement to acquire Taiwan campus",
+      "url": "https://evertiq.com/news/2026-12-29-qnity-electronics-enters-agreement-to-acquire-taiwan-campus",
+      "published": "Tue, 29 Dec 2026 07:00:00 GMT",
+      "summary": "This expansion builds on a 20-year history in Hsinchu and follows US company Qnity’s March announcement of a USD 61.5 million investment in its Advanced Innovation and Manufacturing Center (AIMC), also in Hsinchu Science Park, Taiwan.",
+      "source": "Evertiq",
+      "classification": "IGNORE",
+      "reason": "No supported competitor or target-buyer signal; ecosystem names alone do not qualify.",
+      "possible_effect": null,
+      "proposed_move": null,
+      "target_segment": null,
+      "rule_version": "2.0",
+      "matched_signals": {
+        "competitors": [],
+        "ems_buyer_terms": [],
+        "oem_buyer_terms": [],
+        "contextual_buyer_terms": [],
+        "electronics_context": [
+          "electronics"
+        ],
+        "ecosystem": [],
+        "triggers": [],
+        "geography": {
+          "US": [
+            "US"
+          ]
+        },
+        "global_terms": [],
+        "explicit_impact_terms": []
+      }
+    },
+    {
+      "title": "Continental announces acquisition of Aircraft Specialties Services",
+      "url": "https://evertiq.com/news/2026-12-29-continental-announces-acquisition-of-aircraft-specialties-services",
+      "published": "Tue, 29 Dec 2026 05:00:00 GMT",
+      "summary": "Founded in 1978 and located in Tulsa, Oklahoma, Aircraft Specialties is an engine component machine shop dedicated to the piston aircraft market. Aircraft Specialties operates as an FAA-approved, UK CAA and EASA-accepted Part 145 repair station.",
+      "source": "Evertiq",
+      "classification": "IGNORE",
+      "reason": "No supported competitor or target-buyer signal; ecosystem names alone do not qualify.",
+      "possible_effect": null,
+      "proposed_move": null,
+      "target_segment": null,
+      "rule_version": "2.0",
+      "matched_signals": {
+        "competitors": [],
+        "ems_buyer_terms": [],
+        "oem_buyer_terms": [],
+        "contextual_buyer_terms": [],
+        "electronics_context": [],
+        "ecosystem": [],
+        "triggers": [
+          "acquisition"
+        ],
+        "geography": {},
+        "global_terms": [],
+        "explicit_impact_terms": []
+      }
+    }
+  ],
+  "page_hashes": {
+    "https://www.elisaindustriq.com/calcuquote/who-we-are": "3f73f276042e61e483f1d3e2d1fc12fcfd3eb1be2ea7e5accd67c2d82e708a7f",
+    "https://www.innofour.com/solutions/manufacturing/bom-connnector/": "e55b12ffd01bbb3b713e0c5ccd1c2be8a9f946bd9c6d6de1f21addbaafb63851"
+  }
+}
