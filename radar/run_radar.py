@@ -11,7 +11,7 @@ from datetime import datetime, timezone
 from email.utils import parsedate_to_datetime
 from html.parser import HTMLParser
 from pathlib import Path
-from urllib.parse import urljoin, urlsplit, urlunsplit
+from urllib.parse import parse_qs, urlencode, urljoin, urlsplit, urlunsplit
 
 ROOT = Path(__file__).resolve().parent
 LOGS = ROOT / 'logs'
@@ -22,7 +22,12 @@ LIMITATION = ('Keyword rules use titles and short summaries, miss context and ma
 
 def canonical(url):
     p = urlsplit(url.strip())
-    return urlunsplit((p.scheme.lower(), p.netloc.lower(), p.path.rstrip('/'), '', ''))
+    query = ''
+    if p.netloc.lower() in ('www.youtube.com', 'youtube.com', 'm.youtube.com') and p.path == '/watch':
+        video = parse_qs(p.query).get('v', [])
+        if video:
+            query = urlencode({'v': video[0]})
+    return urlunsplit((p.scheme.lower(), p.netloc.lower(), p.path.rstrip('/'), query, ''))
 
 
 def matches(text, terms):
@@ -236,3 +241,4 @@ def main():
 
 if __name__ == '__main__':
     sys.exit(main())
+
