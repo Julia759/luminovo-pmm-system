@@ -28,5 +28,45 @@
     "name": "CircuitByte BOM Connector",
     "type": "page",
     "url": "https://www.innofour.com/solutions/manufacturing/bom-connnector/"
+  },
+  {
+    "name": "CalcuQuote quoting product",
+    "type": "page",
+    "url": "https://www.elisaindustriq.com/calcuquote/solutions/quote"
+  },
+  {
+    "name": "CalcuQuote integrations",
+    "type": "page",
+    "url": "https://www.elisaindustriq.com/calcuquote/solutions/integration"
+  },
+  {
+    "name": "CalcuQuote partners",
+    "type": "page",
+    "url": "https://www.elisaindustriq.com/calcuquote/partners"
+  },
+  {
+    "name": "Elisa Industriq news (all businesses)",
+    "type": "page",
+    "url": "https://www.elisaindustriq.com/resources/news"
+  },
+  {
+    "name": "Elisa Industriq press releases (all businesses)",
+    "type": "page",
+    "url": "https://www.elisaindustriq.com/resources/press-releases"
+  },
+  {
+    "name": "CircuitByte BOM Connector Enterprise",
+    "type": "page",
+    "url": "https://circuit-byte.znt-richter.com/en/bom-connector-enterprise"
+  },
+  {
+    "name": "znt-Richter blog (all businesses)",
+    "type": "page",
+    "url": "https://www.znt-richter.com/en/blog"
+  },
+  {
+    "name": "CalcuQuote official YouTube",
+    "type": "rss",
+    "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCjT-zuKbQPxu3vijex_1gAQ"
   }
 ]
