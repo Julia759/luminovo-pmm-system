@@ -22,3 +22,10 @@ Feeds may be unavailable, block automated clients, contain stale, missing or tim
 
 Logs are immutable: if either file already exists the run does nothing. If a run fails between creating the two files, preserve the surviving file and investigate manually; do not fabricate or silently replace it. Concurrent workflow runs are serialized; a competing external push can make a rebase/push fail safely and needs investigation. If all sources fail, logs still document the failure rather than implying successful coverage. Real evidence requires separate actual run days; test output does not count.
 
+
+
+## Competitor coverage and manual checks
+
+The original six sources remain. The radar additionally checks official CalcuQuote quoting, integrations and partner pages; Elisa Industriq news and press listings; CircuitByte’s BOM Connector Enterprise product page; the znt-Richter blog; and the [official CalcuQuote YouTube channel](https://www.youtube.com/channel/UCjT-zuKbQPxu3vijex_1gAQ) via its public Atom feed. Group-wide listings include unrelated businesses and page text changes can be noisy. Page checks establish a baseline on their first successful fetch and later changes are WATCH for human review, not confirmed announcements; inaccessible sources are recorded as errors, not unchanged. YouTube entries use publication timestamps and the normal daily window.
+
+LinkedIn is not checked automatically: review [CalcuQuote](https://www.linkedin.com/company/calcuquote/) and [CircuitByte](https://www.linkedin.com/company/circuitbyte/) manually. Login restrictions, blocked clients, dynamic content, undiscovered channels and posts prevent comprehensive social coverage. No reliable official CircuitByte YouTube or X feed was verified; these channels remain unchecked, not unchanged. A page may alter its markup or exclude dynamically loaded articles. Review the official listings and original links directly; this coverage is not exhaustive.
