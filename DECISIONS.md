@@ -12,3 +12,7 @@ I shipped Day 1 fast as a baseline to start the 5-day clock and observe real-tim
 The stricter rules correctly ignored all 4 items, but only one source (Evertiq) delivered news, and the EMSNOW podcast feed returned nothing. With so little input, the radar could go all five days without a single ACT or WATCH decision to judge. From Day 3 I replaced the podcast with EMSNOW news and added Supply Chain Dive and the German source Elektronikpraxis, because Luminovo's main markets are DACH and the US.
 
 I also expanded competitor monitoring to official product, integration, partner, news and press pages and CalcuQuote's public YouTube feed; LinkedIn remains a manual check where automated access is unreliable.
+
+## Market radar: Day 3 (30 December 2026)
+
+The expanded radar checked 14 sources and ignored all five items. I asked a research agent to review the results against Luminovo's procurement and quoting use cases. It found two plausible WATCH signals in the Day 2 and Day 3 articles: QphoX's production scaling and STMicroelectronics' supplier-ecosystem acquisition. Neither is evidence of immediate buying intent. See the [agent review and sources](radar/reviews/2026-12-30.md).
