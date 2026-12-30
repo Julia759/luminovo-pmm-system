@@ -1,0 +1,238 @@
+{
+  "date": "2026-12-30",
+  "run_at": "2026-12-30T09:47:35.653931+00:00",
+  "mode": "live",
+  "method": "rule-based keywords; no LLM",
+  "rule_version": "2.0",
+  "limitations": "Keyword rules use titles and short summaries, miss context and may misclassify; check original sources and make human judgments. RSS coverage is not exhaustive; undated items are excluded. Page changes are observations, not publication dates.",
+  "sources": [
+    {
+      "source": "Evertiq",
+      "status": "ok",
+      "entries": 10,
+      "today": 3,
+      "undated_or_invalid": 0
+    },
+    {
+      "source": "EMSNOW news",
+      "status": "ok",
+      "entries": 10,
+      "today": 2,
+      "undated_or_invalid": 0
+    },
+    {
+      "source": "Supply Chain Dive",
+      "status": "ok",
+      "entries": 10,
+      "today": 0,
+      "undated_or_invalid": 0
+    },
+    {
+      "source": "Elektronikpraxis",
+      "status": "ok",
+      "entries": 40,
+      "today": 0,
+      "undated_or_invalid": 0
+    },
+    {
+      "source": "CalcuQuote",
+      "status": "ok",
+      "page_state": "unchanged"
+    },
+    {
+      "source": "CircuitByte BOM Connector",
+      "status": "ok",
+      "page_state": "unchanged"
+    },
+    {
+      "source": "CalcuQuote quoting product",
+      "status": "ok",
+      "page_state": "baseline"
+    },
+    {
+      "source": "CalcuQuote integrations",
+      "status": "ok",
+      "page_state": "baseline"
+    },
+    {
+      "source": "CalcuQuote partners",
+      "status": "ok",
+      "page_state": "baseline"
+    },
+    {
+      "source": "Elisa Industriq news (all businesses)",
+      "status": "ok",
+      "page_state": "baseline"
+    },
+    {
+      "source": "Elisa Industriq press releases (all businesses)",
+      "status": "ok",
+      "page_state": "baseline"
+    },
+    {
+      "source": "CircuitByte BOM Connector Enterprise",
+      "status": "ok",
+      "page_state": "baseline"
+    },
+    {
+      "source": "znt-Richter blog (all businesses)",
+      "status": "ok",
+      "page_state": "baseline"
+    },
+    {
+      "source": "CalcuQuote official YouTube",
+      "status": "ok",
+      "entries": 15,
+      "today": 0,
+      "undated_or_invalid": 0
+    }
+  ],
+  "items": [
+    {
+      "title": "izmo delivers custom semiconductor packaging for infrared imaging",
+      "url": "https://evertiq.com/news/2026-12-30-izmo-delivers-custom-semiconductor-packaging-for-infrared-imaging",
+      "published": "Wed, 30 Dec 2026 09:00:00 GMT",
+      "summary": "izmo Microsystems developed the package architecture and assembled the devices at its Bengaluru facility. The design integrates multiple circuits into a single lightweight module, reducing the number of circuit boards and connectors required in the camera.",
+      "source": "Evertiq",
+      "classification": "IGNORE",
+      "reason": "No supported competitor or target-buyer signal; ecosystem names alone do not qualify.",
+      "possible_effect": null,
+      "proposed_move": null,
+      "target_segment": null,
+      "rule_version": "2.0",
+      "matched_signals": {
+        "competitors": [],
+        "ems_buyer_terms": [],
+        "oem_buyer_terms": [],
+        "contextual_buyer_terms": [],
+        "electronics_context": [],
+        "ecosystem": [],
+        "triggers": [
+          "integrates"
+        ],
+        "geography": {},
+        "global_terms": [],
+        "explicit_impact_terms": []
+      }
+    },
+    {
+      "title": "STMicroelectronics closes acquisition of PICadvanced",
+      "url": "https://evertiq.com/news/2026-12-30-stmicroelectronics-closes-acquisition-of-picadvanced",
+      "published": "Wed, 30 Dec 2026 07:00:00 GMT",
+      "summary": "Portugal-based PICadvanced was founded in 2014 and works with the design of photonic integrated circuits (PIC) and electronic integrated circuits (EIC), as well as optical packaging, electro-optical validation, testing and prototyping.",
+      "source": "Evertiq",
+      "classification": "IGNORE",
+      "reason": "No supported competitor or target-buyer signal; ecosystem names alone do not qualify.",
+      "possible_effect": null,
+      "proposed_move": null,
+      "target_segment": null,
+      "rule_version": "2.0",
+      "matched_signals": {
+        "competitors": [],
+        "ems_buyer_terms": [],
+        "oem_buyer_terms": [],
+        "contextual_buyer_terms": [],
+        "electronics_context": [
+          "electronic"
+        ],
+        "ecosystem": [],
+        "triggers": [
+          "acquisition"
+        ],
+        "geography": {},
+        "global_terms": [],
+        "explicit_impact_terms": []
+      }
+    },
+    {
+      "title": "GE Aerospace to invest $350 million in new Ohio facility",
+      "url": "https://evertiq.com/news/2026-12-30-ge-aerospace-to-invest-350-million-in-new-ohio-facility",
+      "published": "Wed, 30 Dec 2026 05:00:00 GMT",
+      "summary": "This new facility in Washington Court House, Ohio will be purpose-built to support security, quality, speed, and long-term readiness, leveraging FLIGHT DECK, GE Aerospace’s proprietary lean operating model, as well as innovative production concepts.",
+      "source": "Evertiq",
+      "classification": "IGNORE",
+      "reason": "No supported competitor or target-buyer signal; ecosystem names alone do not qualify.",
+      "possible_effect": null,
+      "proposed_move": null,
+      "target_segment": null,
+      "rule_version": "2.0",
+      "matched_signals": {
+        "competitors": [],
+        "ems_buyer_terms": [],
+        "oem_buyer_terms": [],
+        "contextual_buyer_terms": [],
+        "electronics_context": [],
+        "ecosystem": [],
+        "triggers": [],
+        "geography": {},
+        "global_terms": [],
+        "explicit_impact_terms": []
+      }
+    },
+    {
+      "title": "Indium Corporation’s Iván Castellanos Receives SMTA Excellence in International Leadership Award",
+      "url": "https://www.emsnow.com/indium-corporations-ivan-castellanos-receives-smta-excellence-in-international-leadership-award/",
+      "published": "Wed, 30 Dec 2026 03:48:13 +0000",
+      "summary": "CLINTON, N.Y. — Indium Corporation, a leading provider of innovative materials solutions for electronics assembly, semiconductor packaging, and thermal management applications, today announced that Iván Castellanos, Manager of Technical Services (Latin America), has been honored with the 2026 Excellence in International Leadership Award by the Surface Mount Technology Association (SMTA). The SMTA Excellence in International […]",
+      "source": "EMSNOW news",
+      "classification": "IGNORE",
+      "reason": "No supported competitor or target-buyer signal; ecosystem names alone do not qualify.",
+      "possible_effect": null,
+      "proposed_move": null,
+      "target_segment": null,
+      "rule_version": "2.0",
+      "matched_signals": {
+        "competitors": [],
+        "ems_buyer_terms": [],
+        "oem_buyer_terms": [],
+        "contextual_buyer_terms": [],
+        "electronics_context": [
+          "electronics"
+        ],
+        "ecosystem": [],
+        "triggers": [],
+        "geography": {},
+        "global_terms": [],
+        "explicit_impact_terms": []
+      }
+    },
+    {
+      "title": "Jeonbuk National University Researchers Achieve High EMI Shielding and Joule Heating by Optimizing Fabrication of Nickel-Plated Carbon-Fiber Composites",
+      "url": "https://www.emsnow.com/jeonbuk-national-university-researchers-achieve-high-emi-shielding-and-joule-heating-by-optimizing-fabrication-of-nickel-plated-carbon-fiber-composites/",
+      "published": "Wed, 30 Dec 2026 00:09:24 +0000",
+      "summary": "Researchers investigate the optimal processing conditions for nickel-plated carbon-fiber composites Electromagnetic interference (EMI) can lead to malfunctions in internal components of communication systems and critical electrical components in modern mobility platforms, including sensors in autonomous vehicles. Meanwhile, driving systems, batteries and electronic components can suffer from efficiency loss and can malfunction under low-temperature conditions and […]",
+      "source": "EMSNOW news",
+      "classification": "IGNORE",
+      "reason": "No supported competitor or target-buyer signal; ecosystem names alone do not qualify.",
+      "possible_effect": null,
+      "proposed_move": null,
+      "target_segment": null,
+      "rule_version": "2.0",
+      "matched_signals": {
+        "competitors": [],
+        "ems_buyer_terms": [],
+        "oem_buyer_terms": [],
+        "contextual_buyer_terms": [],
+        "electronics_context": [
+          "electronic"
+        ],
+        "ecosystem": [],
+        "triggers": [],
+        "geography": {},
+        "global_terms": [],
+        "explicit_impact_terms": []
+      }
+    }
+  ],
+  "page_hashes": {
+    "https://www.elisaindustriq.com/calcuquote/who-we-are": "3f73f276042e61e483f1d3e2d1fc12fcfd3eb1be2ea7e5accd67c2d82e708a7f",
+    "https://www.innofour.com/solutions/manufacturing/bom-connnector/": "e55b12ffd01bbb3b713e0c5ccd1c2be8a9f946bd9c6d6de1f21addbaafb63851",
+    "https://www.elisaindustriq.com/calcuquote/solutions/quote": "28117118119c780979190321105c911832b86e038c723f774cb7b5def97c02bd",
+    "https://www.elisaindustriq.com/calcuquote/solutions/integration": "85df96dbbd2970dd6719f735aee1083855e3f37494ff2f53362e662485ec40d5",
+    "https://www.elisaindustriq.com/calcuquote/partners": "afc58ea94f29ff9ae1313efd2d463050ba74048f4a0376028ed3278afd3a6f10",
+    "https://www.elisaindustriq.com/resources/news": "a406940961285dfae5eb6dd471eaaadd56fd5468ef1bf41f42a0b2034eb1399b",
+    "https://www.elisaindustriq.com/resources/press-releases": "6de309e9d1a4659262b17ea709e52989fd913182d4298b09a466719abff8847b",
+    "https://circuit-byte.znt-richter.com/en/bom-connector-enterprise": "20e48a7f01bc0f704185dabb51fb48f6887a52f34d4535bb4bb333a74646e57e",
+    "https://www.znt-richter.com/en/blog": "0148e96fb176848d152fcb7b119554c8961718b6b8f5a40c10f5f2634344a41e"
+  }
+}
