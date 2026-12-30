@@ -7,7 +7,7 @@ import re
 import sys
 import urllib.request
 import xml.etree.ElementTree as ET
-from datetime import datetime, timezone
+from datetime import datetime, timezone, timedelta
 from email.utils import parsedate_to_datetime
 from html.parser import HTMLParser
 from pathlib import Path
@@ -36,7 +36,7 @@ def matches(text, terms):
 
 
 def assess(item):
-    rules = json.loads((ROOT / 'rules-v2.json').read_text(encoding='utf-8'))
+    rules = json.loads((ROOT / 'rules-v3.json').read_text(encoding='utf-8'))
     text = (item.get('title', '') + ' ' + item.get('summary', '')).casefold()
     context = matches(text, rules['context'])
     direct = matches(text, rules['competitors'])
@@ -58,6 +58,10 @@ def assess(item):
                 'contextual_buyer_terms': guarded_buyers, 'electronics_context': context,
                 'ecosystem': ecosystem, 'triggers': events, 'geography': geo_evidence,
                 'global_terms': global_terms, 'explicit_impact_terms': impact_terms}
+    watch_context = matches(text, rules['watch_context'])
+    watch_events = matches(text, rules['watch_events'])
+    evidence['watch_context'] = watch_context
+    evidence['watch_events'] = watch_events
     relevant = bool(direct or guarded or ems or oem or guarded_buyers)
     segment = 'EMS and OEM electronics buyers' if direct or guarded else ('EMS electronics manufacturers' if ems else 'OEM electronics hardware buyers')
     # Parent/group names need electronics context AND an event even to count as a competitor.
@@ -65,6 +69,8 @@ def assess(item):
         relevant = bool(ems or oem or guarded_buyers)
     if item.get('observed_change'):
         label, reason, move, effect = 'WATCH', 'Page text changed; no substantive announcement has been verified.', None, None
+    elif not relevant and watch_context and watch_events:
+        label, reason, move, effect = 'WATCH', 'Contextual hardware or supplier signal with a commercial or operational event; verify source.', None, None
     elif not relevant:
         label, reason, move, effect = 'IGNORE', 'No supported competitor or target-buyer signal; ecosystem names alone do not qualify.', None, None
     elif not events or not geography or (global_terms and not impact_terms):
@@ -148,7 +154,7 @@ def parse_feed(data, source):
 
 def history(logs):
     seen, pages = set(), {}
-    for path in sorted(logs.glob('????-??-??.json')):
+    for path in sorted(logs.glob('????-??-??*.json')):
         try:
             data = json.loads(path.read_text(encoding='utf-8'))
             seen.update(canonical(i['url']) for i in data.get('items', []) if i.get('url'))
@@ -158,7 +164,21 @@ def history(logs):
     return seen, pages
 
 
-def collect(sources, now, prior_pages):
+def source_windows(logs, now):
+    latest = {}
+    for path in sorted(logs.glob('????-??-??*.json')):
+        data = json.loads(path.read_text(encoding='utf-8'))
+        if data.get('mode') != 'live': continue
+        when = timestamp(data.get('run_at', ''))
+        if not when or when > now: continue
+        for status in data.get('sources', []):
+            if status.get('status') == 'ok':
+                name = status['source']
+                latest[name] = max(latest.get(name, when), when)
+    return {name: when - timedelta(hours=1) for name, when in latest.items()}
+
+
+def collect(sources, now, prior_pages, windows=None):
     items, statuses, pages = [], [], dict(prior_pages)
     for source in sources:
         try:
@@ -166,9 +186,10 @@ def collect(sources, now, prior_pages):
             if len(data) > 4_000_000: raise ValueError('response exceeds 4 MB')
             if source['type'] == 'rss':
                 parsed = parse_feed(data, source)
-                today = [i for i in parsed if (timestamp(i['published']) and timestamp(i['published']).date() == now.date() and timestamp(i['published']) <= now)]
+                start = (windows or {}).get(source['name'], now.replace(hour=0, minute=0, second=0, microsecond=0) if windows is None else now - timedelta(days=7))
+                today = [i for i in parsed if (timestamp(i['published']) and start <= timestamp(i['published']) <= now)]
                 items.extend(today)
-                statuses.append({'source': source['name'], 'status': 'ok', 'entries': len(parsed), 'today': len(today), 'undated_or_invalid': sum(timestamp(i['published']) is None for i in parsed)})
+                statuses.append({'source': source['name'], 'status': 'ok', 'entries': len(parsed), 'today': sum(timestamp(i['published']).date() == now.date() for i in today), 'window_start': start.isoformat(), 'in_window': len(today), 'undated_or_invalid': sum(timestamp(i['published']) is None for i in parsed)})
             elif source['type'] == 'page':
                 text = plain(data.decode('utf-8', errors='replace'))
                 if len(text) < 100: raise ValueError('page has insufficient visible text')
@@ -202,26 +223,28 @@ def render(report):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--followup', action='store_true', help='Save an additional immutable live run for today')
     parser.add_argument('--input', type=Path, help='JSON array of test items; writes only to radar/test-runs')
     args = parser.parse_args()
     now = datetime.now(timezone.utc)
     date = now.date().isoformat()
+    if args.input and args.followup: parser.error('--input and --followup cannot be combined')
     if args.input:
         candidates = json.loads(args.input.read_text(encoding='utf-8'))
         if not isinstance(candidates, list): raise ValueError('input must be a JSON array')
         statuses, pages, seen = [{'source': 'custom input', 'status': 'test'}], {}, set()
         dest = ROOT / 'test-runs'; stem = now.strftime('%Y%m%dT%H%M%S.%fZ')
     else:
-        dest = LOGS; stem = date
-        if (dest / (stem + '.json')).exists() or (dest / (stem + '.md')).exists():
+        dest = LOGS; stem = date if not args.followup else date + now.strftime('-followup-%H%M%S-%f')
+        if not args.followup and ((dest / (stem + '.json')).exists() or (dest / (stem + '.md')).exists()):
             print('A log already exists for today; preserving it.', file=sys.stderr); return 0
         seen, previous_pages = history(dest)
-        candidates, statuses, pages = collect(json.loads((ROOT / 'sources.json').read_text()), now, previous_pages)
+        candidates, statuses, pages = collect(json.loads((ROOT / 'sources.json').read_text()), now, previous_pages, source_windows(dest, now))
     items = []
     for item in candidates:
         if not all(item.get(k) for k in ('title', 'url', 'published')): raise ValueError('Each item needs title, url and published')
         dt = timestamp(item['published'])
-        if dt is None or dt.date() != now.date() or dt > now: continue
+        if dt is None or dt > now or (args.input and dt.date() != now.date()): continue
         # A page may change more than once over time; its content hash, not URL, determines change.
         key = canonical(item['url'])
         if key in seen and not item.get('observed_change'): continue
@@ -229,7 +252,7 @@ def main():
         item = dict(item); item.setdefault('source', 'custom input')
         item.update(assess(item))
         items.append(item)
-    report = {'date': date, 'run_at': now.isoformat(), 'mode': 'test' if args.input else 'live', 'method': 'rule-based keywords; no LLM', 'rule_version': '2.0', 'limitations': LIMITATION, 'sources': statuses, 'items': items, 'page_hashes': pages}
+    report = {'date': date, 'run_at': now.isoformat(), 'mode': 'test' if args.input else 'live', 'method': 'rule-based keywords; no LLM', 'rule_version': '3.0', 'run_kind': 'followup' if args.followup else ('test' if args.input else 'daily'), 'limitations': LIMITATION, 'sources': statuses, 'items': items, 'page_hashes': pages}
     dest.mkdir(parents=True, exist_ok=True)
     json_path, md_path = dest / (stem + '.json'), dest / (stem + '.md')
     # Exclusive creation prevents a concurrent or later run from replacing history.
@@ -241,4 +264,5 @@ def main():
 
 if __name__ == '__main__':
     sys.exit(main())
+
 
