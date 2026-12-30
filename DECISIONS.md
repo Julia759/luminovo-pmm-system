@@ -16,3 +16,5 @@ I also expanded competitor monitoring to official product, integration, partner,
 ## Market radar: Day 3 (30 December 2026)
 
 The expanded radar checked 14 sources and ignored all five items. I asked a research agent to review the results against Luminovo's procurement and quoting use cases. It found two plausible WATCH signals in the Day 2 and Day 3 articles: QphoX's production scaling and STMicroelectronics' supplier-ecosystem acquisition. Neither is evidence of immediate buying intent. See the [agent review and sources](radar/reviews/2026-12-30.md).
+
+I broadened WATCH for contextual hardware manufacturing and supplier events while retaining the stricter ACT gate. Rolling source windows and separately labeled follow-ups reduce missed late publications; the original logs and human review remain unchanged.
