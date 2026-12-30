@@ -3,6 +3,11 @@ on:
   schedule:
     - cron: '17 8 * * *'
   workflow_dispatch:
+    inputs:
+      followup:
+        description: Save a separate same-day follow-up
+        type: boolean
+        default: false
 permissions:
   contents: write
 concurrency:
@@ -22,7 +27,10 @@ jobs:
       - name: Test
         run: python -m unittest discover -s tests -v
       - name: Run radar
-        run: python radar/run_radar.py
+        env:
+          FOLLOWUP: ${{ inputs.followup }}
+        run: |
+          if [ "$FOLLOWUP" = "true" ]; then python radar/run_radar.py --followup; else python radar/run_radar.py; fi
       - name: Commit new logs
         run: |
           git config user.name 'github-actions[bot]'
@@ -32,3 +40,4 @@ jobs:
           git commit -m 'Record daily market radar'
           git pull --rebase origin main
           git push origin HEAD:main
+
