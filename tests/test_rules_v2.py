@@ -19,7 +19,7 @@ class RulesV2(unittest.TestCase):
         self.assertIn('Within 7 days', a['proposed_move'])
         self.assertIn('Hypothesis', a['possible_effect'])
         self.assertEqual(a['matched_signals']['geography']['DACH'], ['germany'])
-        self.assertEqual(a['rule_version'], '2.0')
+        self.assertEqual(a['rule_version'], '3.0')
 
     def test_unknown_geography_and_weak_trigger(self):
         self.assertEqual(self.assess('Electronics manufacturing services factory expansion')['classification'], 'WATCH')
@@ -72,3 +72,4 @@ class RulesV2(unittest.TestCase):
             self.assertEqual(output['mode'],'test'); self.assertEqual(output['items'][0]['classification'],'ACT')
 
 if __name__ == '__main__': unittest.main()
+
