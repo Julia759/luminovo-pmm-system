@@ -1,0 +1,143 @@
+{
+  "date": "2026-12-30",
+  "run_at": "2026-12-30T10:42:23.199039+00:00",
+  "mode": "live",
+  "method": "rule-based keywords; no LLM",
+  "rule_version": "3.0",
+  "run_kind": "followup",
+  "limitations": "Keyword rules use titles and short summaries, miss context and may misclassify; check original sources and make human judgments. RSS coverage is not exhaustive; undated items are excluded. Page changes are observations, not publication dates.",
+  "sources": [
+    {
+      "source": "Evertiq",
+      "status": "ok",
+      "entries": 10,
+      "today": 2,
+      "window_start": "2026-12-30T08:47:35.653931+00:00",
+      "in_window": 2,
+      "undated_or_invalid": 0
+    },
+    {
+      "source": "EMSNOW news",
+      "status": "ok",
+      "entries": 10,
+      "today": 0,
+      "window_start": "2026-12-30T08:47:35.653931+00:00",
+      "in_window": 0,
+      "undated_or_invalid": 0
+    },
+    {
+      "source": "Supply Chain Dive",
+      "status": "ok",
+      "entries": 10,
+      "today": 0,
+      "window_start": "2026-12-30T08:47:35.653931+00:00",
+      "in_window": 0,
+      "undated_or_invalid": 0
+    },
+    {
+      "source": "Elektronikpraxis",
+      "status": "ok",
+      "entries": 40,
+      "today": 0,
+      "window_start": "2026-12-30T08:47:35.653931+00:00",
+      "in_window": 0,
+      "undated_or_invalid": 0
+    },
+    {
+      "source": "CalcuQuote",
+      "status": "ok",
+      "page_state": "unchanged"
+    },
+    {
+      "source": "CircuitByte BOM Connector",
+      "status": "ok",
+      "page_state": "unchanged"
+    },
+    {
+      "source": "CalcuQuote quoting product",
+      "status": "ok",
+      "page_state": "unchanged"
+    },
+    {
+      "source": "CalcuQuote integrations",
+      "status": "ok",
+      "page_state": "unchanged"
+    },
+    {
+      "source": "CalcuQuote partners",
+      "status": "ok",
+      "page_state": "unchanged"
+    },
+    {
+      "source": "Elisa Industriq news (all businesses)",
+      "status": "ok",
+      "page_state": "unchanged"
+    },
+    {
+      "source": "Elisa Industriq press releases (all businesses)",
+      "status": "ok",
+      "page_state": "unchanged"
+    },
+    {
+      "source": "CircuitByte BOM Connector Enterprise",
+      "status": "ok",
+      "page_state": "unchanged"
+    },
+    {
+      "source": "znt-Richter blog (all businesses)",
+      "status": "ok",
+      "page_state": "unchanged"
+    },
+    {
+      "source": "CalcuQuote official YouTube",
+      "status": "ok",
+      "entries": 15,
+      "today": 0,
+      "window_start": "2026-12-30T08:47:35.653931+00:00",
+      "in_window": 0,
+      "undated_or_invalid": 0
+    }
+  ],
+  "items": [
+    {
+      "title": "Bright spots: two conversations that stuck with me in 2026",
+      "url": "https://evertiq.com/news/2026-12-30-bright-spots-two-conversations-that-stuck-with-me-in-2026",
+      "published": "Wed, 30 Dec 2026 09:30:00 GMT",
+      "summary": "I have spent much of 2026 writing about shortages – of memory, of laminates, of capacitors – along with factory closures and fires. It has not, on the whole, been an uplifting year to cover. Which is perhaps why two conversations have stayed with me – they were both about young people trying to build something.",
+      "source": "Evertiq",
+      "classification": "IGNORE",
+      "reason": "No supported competitor or target-buyer signal; ecosystem names alone do not qualify.",
+      "possible_effect": null,
+      "proposed_move": null,
+      "target_segment": null,
+      "rule_version": "3.0",
+      "matched_signals": {
+        "competitors": [],
+        "ems_buyer_terms": [],
+        "oem_buyer_terms": [],
+        "contextual_buyer_terms": [],
+        "electronics_context": [],
+        "ecosystem": [],
+        "triggers": [],
+        "geography": {},
+        "global_terms": [],
+        "explicit_impact_terms": [],
+        "watch_context": [
+          "laminates"
+        ],
+        "watch_events": []
+      }
+    }
+  ],
+  "page_hashes": {
+    "https://www.elisaindustriq.com/calcuquote/who-we-are": "3f73f276042e61e483f1d3e2d1fc12fcfd3eb1be2ea7e5accd67c2d82e708a7f",
+    "https://www.innofour.com/solutions/manufacturing/bom-connnector/": "e55b12ffd01bbb3b713e0c5ccd1c2be8a9f946bd9c6d6de1f21addbaafb63851",
+    "https://www.elisaindustriq.com/calcuquote/solutions/quote": "28117118119c780979190321105c911832b86e038c723f774cb7b5def97c02bd",
+    "https://www.elisaindustriq.com/calcuquote/solutions/integration": "85df96dbbd2970dd6719f735aee1083855e3f37494ff2f53362e662485ec40d5",
+    "https://www.elisaindustriq.com/calcuquote/partners": "afc58ea94f29ff9ae1313efd2d463050ba74048f4a0376028ed3278afd3a6f10",
+    "https://www.elisaindustriq.com/resources/news": "a406940961285dfae5eb6dd471eaaadd56fd5468ef1bf41f42a0b2034eb1399b",
+    "https://www.elisaindustriq.com/resources/press-releases": "6de309e9d1a4659262b17ea709e52989fd913182d4298b09a466719abff8847b",
+    "https://circuit-byte.znt-richter.com/en/bom-connector-enterprise": "20e48a7f01bc0f704185dabb51fb48f6887a52f34d4535bb4bb333a74646e57e",
+    "https://www.znt-richter.com/en/blog": "0148e96fb176848d152fcb7b119554c8961718b6b8f5a40c10f5f2634344a41e"
+  }
+}
