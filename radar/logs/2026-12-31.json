@@ -1,0 +1,478 @@
+{
+  "date": "2026-12-31",
+  "run_at": "2026-12-31T16:30:29.169426+00:00",
+  "mode": "live",
+  "method": "rule-based keywords; no LLM",
+  "rule_version": "3.0",
+  "run_kind": "daily",
+  "limitations": "Keyword rules use titles and short summaries, miss context and may misclassify; check original sources and make human judgments. RSS coverage is not exhaustive; undated items are excluded. Page changes are observations, not publication dates.",
+  "sources": [
+    {
+      "source": "Evertiq",
+      "status": "ok",
+      "entries": 10,
+      "today": 5,
+      "window_start": "2026-12-30T09:42:23.199039+00:00",
+      "in_window": 6,
+      "undated_or_invalid": 0
+    },
+    {
+      "source": "EMSNOW news",
+      "status": "ok",
+      "entries": 10,
+      "today": 0,
+      "window_start": "2026-12-30T09:42:23.199039+00:00",
+      "in_window": 0,
+      "undated_or_invalid": 0
+    },
+    {
+      "source": "Supply Chain Dive",
+      "status": "ok",
+      "entries": 10,
+      "today": 0,
+      "window_start": "2026-12-30T09:42:23.199039+00:00",
+      "in_window": 0,
+      "undated_or_invalid": 0
+    },
+    {
+      "source": "Elektronikpraxis",
+      "status": "ok",
+      "entries": 40,
+      "today": 0,
+      "window_start": "2026-12-30T09:42:23.199039+00:00",
+      "in_window": 0,
+      "undated_or_invalid": 0
+    },
+    {
+      "source": "CalcuQuote",
+      "status": "ok",
+      "page_state": "changed"
+    },
+    {
+      "source": "CircuitByte BOM Connector",
+      "status": "ok",
+      "page_state": "unchanged"
+    },
+    {
+      "source": "CalcuQuote quoting product",
+      "status": "ok",
+      "page_state": "changed"
+    },
+    {
+      "source": "CalcuQuote integrations",
+      "status": "ok",
+      "page_state": "changed"
+    },
+    {
+      "source": "CalcuQuote partners",
+      "status": "ok",
+      "page_state": "changed"
+    },
+    {
+      "source": "Elisa Industriq news (all businesses)",
+      "status": "ok",
+      "page_state": "changed"
+    },
+    {
+      "source": "Elisa Industriq press releases (all businesses)",
+      "status": "ok",
+      "page_state": "changed"
+    },
+    {
+      "source": "CircuitByte BOM Connector Enterprise",
+      "status": "ok",
+      "page_state": "unchanged"
+    },
+    {
+      "source": "znt-Richter blog (all businesses)",
+      "status": "ok",
+      "page_state": "unchanged"
+    },
+    {
+      "source": "CalcuQuote official YouTube",
+      "status": "ok",
+      "entries": 15,
+      "today": 0,
+      "window_start": "2026-12-30T09:42:23.199039+00:00",
+      "in_window": 0,
+      "undated_or_invalid": 0
+    }
+  ],
+  "items": [
+    {
+      "title": "STMicroelectronics sfinalizował przejęcie PICadvanced",
+      "url": "https://evertiq.com/news/2026-12-31-stmicroelectronics-sfinalizowal-przejecie-picadvanced",
+      "published": "Thu, 31 Dec 2026 15:00:00 GMT",
+      "summary": "Założona w 2014 roku portugalska firma PICadvanced specjalizuje się w projektowaniu fotonicznych układów scalonych (PIC) i elektronicznych układów scalonych (EIC), a także w technologiach pakowania optycznego, walidacji elektrooptycznej, testowaniu i prototypowaniu.",
+      "source": "Evertiq",
+      "classification": "IGNORE",
+      "reason": "No supported competitor or target-buyer signal; ecosystem names alone do not qualify.",
+      "possible_effect": null,
+      "proposed_move": null,
+      "target_segment": null,
+      "rule_version": "3.0",
+      "matched_signals": {
+        "competitors": [],
+        "ems_buyer_terms": [],
+        "oem_buyer_terms": [],
+        "contextual_buyer_terms": [],
+        "electronics_context": [],
+        "ecosystem": [],
+        "triggers": [],
+        "geography": {},
+        "global_terms": [],
+        "explicit_impact_terms": [],
+        "watch_context": [],
+        "watch_events": []
+      }
+    },
+    {
+      "title": "Raymond acquires German aerospace precision manufacturer Deharde",
+      "url": "https://evertiq.com/design/2026-12-31-raymond-acquires-german-aerospace-precision-manufacturer-deharde",
+      "published": "Thu, 31 Dec 2026 11:00:00 GMT",
+      "summary": "The transaction involves an equity consideration of EUR 2 million in addition to taking over shareholder loans of approximately EUR 8 million. Airbus supplier Deharde has a term debt of EUR 2 million and working capital debt of about EUR 13 million.",
+      "source": "Evertiq",
+      "classification": "IGNORE",
+      "reason": "No supported competitor or target-buyer signal; ecosystem names alone do not qualify.",
+      "possible_effect": null,
+      "proposed_move": null,
+      "target_segment": null,
+      "rule_version": "3.0",
+      "matched_signals": {
+        "competitors": [],
+        "ems_buyer_terms": [],
+        "oem_buyer_terms": [],
+        "contextual_buyer_terms": [],
+        "electronics_context": [],
+        "ecosystem": [],
+        "triggers": [
+          "acquires"
+        ],
+        "geography": {
+          "DACH": [
+            "german"
+          ]
+        },
+        "global_terms": [],
+        "explicit_impact_terms": [],
+        "watch_context": [],
+        "watch_events": [
+          "acquires"
+        ]
+      }
+    },
+    {
+      "title": "Stellantis to sell StarPlus Energy stake to Samsung SDI for $812 million",
+      "url": "https://evertiq.com/news/2026-12-31-stellantis-to-sell-starplus-energy-stake-to-samsung-sdi-for-812-million",
+      "published": "Thu, 31 Dec 2026 09:00:00 GMT",
+      "summary": "Established in 2022, StarPlus Energy was formed to develop battery manufacturing operations in Kokomo, Indiana, supporting the growth of electric vehicle production and strengthening the North American battery supply chain.",
+      "source": "Evertiq",
+      "classification": "IGNORE",
+      "reason": "No supported competitor or target-buyer signal; ecosystem names alone do not qualify.",
+      "possible_effect": null,
+      "proposed_move": null,
+      "target_segment": null,
+      "rule_version": "3.0",
+      "matched_signals": {
+        "competitors": [],
+        "ems_buyer_terms": [],
+        "oem_buyer_terms": [],
+        "contextual_buyer_terms": [],
+        "electronics_context": [],
+        "ecosystem": [],
+        "triggers": [],
+        "geography": {
+          "US": [
+            "american"
+          ]
+        },
+        "global_terms": [],
+        "explicit_impact_terms": [],
+        "watch_context": [],
+        "watch_events": []
+      }
+    },
+    {
+      "title": "LG Electronics launches heat pump production line in Poland",
+      "url": "https://evertiq.com/news/2026-12-31-lg-electronics-launches-heat-pump-production-line-in-poland",
+      "published": "Thu, 31 Dec 2026 07:00:00 GMT",
+      "summary": "Mass production and supply at the new AWHP manufacturing facility at the Wroclaw plant is scheduled to begin in January 2027. Initial production will focus on two models, the Therma V R290 Monobloc S and the Therma V R290 Monobloc Standard.",
+      "source": "Evertiq",
+      "classification": "IGNORE",
+      "reason": "No supported competitor or target-buyer signal; ecosystem names alone do not qualify.",
+      "possible_effect": null,
+      "proposed_move": null,
+      "target_segment": null,
+      "rule_version": "3.0",
+      "matched_signals": {
+        "competitors": [],
+        "ems_buyer_terms": [],
+        "oem_buyer_terms": [],
+        "contextual_buyer_terms": [],
+        "electronics_context": [
+          "electronics"
+        ],
+        "ecosystem": [],
+        "triggers": [
+          "launches"
+        ],
+        "geography": {
+          "Europe": [
+            "poland"
+          ]
+        },
+        "global_terms": [],
+        "explicit_impact_terms": [],
+        "watch_context": [],
+        "watch_events": []
+      }
+    },
+    {
+      "title": "Foundry secures $40M from Erebor Bank for autonomous factory",
+      "url": "https://evertiq.com/news/2026-12-31-foundry-secures-40m-from-erebor-bank-for-autonomous-factory",
+      "published": "Thu, 31 Dec 2026 05:15:00 GMT",
+      "summary": "Over the next year, Foundry will use the capital from Erebor to continue to expand its factory floor, bring additional robotic cells online, and advance robotics innovation.",
+      "source": "Evertiq",
+      "classification": "IGNORE",
+      "reason": "No supported competitor or target-buyer signal; ecosystem names alone do not qualify.",
+      "possible_effect": null,
+      "proposed_move": null,
+      "target_segment": null,
+      "rule_version": "3.0",
+      "matched_signals": {
+        "competitors": [],
+        "ems_buyer_terms": [],
+        "oem_buyer_terms": [],
+        "contextual_buyer_terms": [],
+        "electronics_context": [],
+        "ecosystem": [],
+        "triggers": [],
+        "geography": {},
+        "global_terms": [],
+        "explicit_impact_terms": [],
+        "watch_context": [],
+        "watch_events": []
+      }
+    },
+    {
+      "title": "Quantum Logic raises €1.1M to advance quantum computing",
+      "url": "https://evertiq.com/news/2026-12-30-quantum-logic-raises-11m-to-advance-quantum-computing",
+      "published": "Wed, 30 Dec 2026 11:00:00 GMT",
+      "summary": "The funding will allow Dutch company Quantum Logic to grow its team, build a proof-of-concept technology demonstrator and begin work with its first customers.",
+      "source": "Evertiq",
+      "classification": "IGNORE",
+      "reason": "No supported competitor or target-buyer signal; ecosystem names alone do not qualify.",
+      "possible_effect": null,
+      "proposed_move": null,
+      "target_segment": null,
+      "rule_version": "3.0",
+      "matched_signals": {
+        "competitors": [],
+        "ems_buyer_terms": [],
+        "oem_buyer_terms": [],
+        "contextual_buyer_terms": [],
+        "electronics_context": [],
+        "ecosystem": [],
+        "triggers": [],
+        "geography": {
+          "Europe": [
+            "dutch"
+          ]
+        },
+        "global_terms": [],
+        "explicit_impact_terms": [],
+        "watch_context": [],
+        "watch_events": [
+          "funding"
+        ]
+      }
+    },
+    {
+      "title": "CalcuQuote public page changed",
+      "url": "https://www.elisaindustriq.com/calcuquote/who-we-are",
+      "published": "2026-12-31T16:30:29.169426+00:00",
+      "summary": "Detected page text change; inspect original to establish what changed.",
+      "source": "CalcuQuote",
+      "observed_change": true,
+      "classification": "WATCH",
+      "reason": "Page text changed; no substantive announcement has been verified.",
+      "possible_effect": null,
+      "proposed_move": null,
+      "target_segment": "EMS and OEM electronics buyers",
+      "rule_version": "3.0",
+      "matched_signals": {
+        "competitors": [
+          "calcuquote"
+        ],
+        "ems_buyer_terms": [],
+        "oem_buyer_terms": [],
+        "contextual_buyer_terms": [],
+        "electronics_context": [],
+        "ecosystem": [],
+        "triggers": [],
+        "geography": {},
+        "global_terms": [],
+        "explicit_impact_terms": [],
+        "watch_context": [],
+        "watch_events": []
+      }
+    },
+    {
+      "title": "CalcuQuote quoting product public page changed",
+      "url": "https://www.elisaindustriq.com/calcuquote/solutions/quote",
+      "published": "2026-12-31T16:30:29.169426+00:00",
+      "summary": "Detected page text change; inspect original to establish what changed.",
+      "source": "CalcuQuote quoting product",
+      "observed_change": true,
+      "classification": "WATCH",
+      "reason": "Page text changed; no substantive announcement has been verified.",
+      "possible_effect": null,
+      "proposed_move": null,
+      "target_segment": "EMS and OEM electronics buyers",
+      "rule_version": "3.0",
+      "matched_signals": {
+        "competitors": [
+          "calcuquote"
+        ],
+        "ems_buyer_terms": [],
+        "oem_buyer_terms": [],
+        "contextual_buyer_terms": [],
+        "electronics_context": [],
+        "ecosystem": [],
+        "triggers": [],
+        "geography": {},
+        "global_terms": [],
+        "explicit_impact_terms": [],
+        "watch_context": [],
+        "watch_events": []
+      }
+    },
+    {
+      "title": "CalcuQuote integrations public page changed",
+      "url": "https://www.elisaindustriq.com/calcuquote/solutions/integration",
+      "published": "2026-12-31T16:30:29.169426+00:00",
+      "summary": "Detected page text change; inspect original to establish what changed.",
+      "source": "CalcuQuote integrations",
+      "observed_change": true,
+      "classification": "WATCH",
+      "reason": "Page text changed; no substantive announcement has been verified.",
+      "possible_effect": null,
+      "proposed_move": null,
+      "target_segment": "EMS and OEM electronics buyers",
+      "rule_version": "3.0",
+      "matched_signals": {
+        "competitors": [
+          "calcuquote"
+        ],
+        "ems_buyer_terms": [],
+        "oem_buyer_terms": [],
+        "contextual_buyer_terms": [],
+        "electronics_context": [],
+        "ecosystem": [],
+        "triggers": [],
+        "geography": {},
+        "global_terms": [],
+        "explicit_impact_terms": [],
+        "watch_context": [],
+        "watch_events": []
+      }
+    },
+    {
+      "title": "CalcuQuote partners public page changed",
+      "url": "https://www.elisaindustriq.com/calcuquote/partners",
+      "published": "2026-12-31T16:30:29.169426+00:00",
+      "summary": "Detected page text change; inspect original to establish what changed.",
+      "source": "CalcuQuote partners",
+      "observed_change": true,
+      "classification": "WATCH",
+      "reason": "Page text changed; no substantive announcement has been verified.",
+      "possible_effect": null,
+      "proposed_move": null,
+      "target_segment": "EMS and OEM electronics buyers",
+      "rule_version": "3.0",
+      "matched_signals": {
+        "competitors": [
+          "calcuquote"
+        ],
+        "ems_buyer_terms": [],
+        "oem_buyer_terms": [],
+        "contextual_buyer_terms": [],
+        "electronics_context": [],
+        "ecosystem": [],
+        "triggers": [],
+        "geography": {},
+        "global_terms": [],
+        "explicit_impact_terms": [],
+        "watch_context": [],
+        "watch_events": []
+      }
+    },
+    {
+      "title": "Elisa Industriq news (all businesses) public page changed",
+      "url": "https://www.elisaindustriq.com/resources/news",
+      "published": "2026-12-31T16:30:29.169426+00:00",
+      "summary": "Detected page text change; inspect original to establish what changed.",
+      "source": "Elisa Industriq news (all businesses)",
+      "observed_change": true,
+      "classification": "WATCH",
+      "reason": "Page text changed; no substantive announcement has been verified.",
+      "possible_effect": null,
+      "proposed_move": null,
+      "target_segment": null,
+      "rule_version": "3.0",
+      "matched_signals": {
+        "competitors": [],
+        "ems_buyer_terms": [],
+        "oem_buyer_terms": [],
+        "contextual_buyer_terms": [],
+        "electronics_context": [],
+        "ecosystem": [],
+        "triggers": [],
+        "geography": {},
+        "global_terms": [],
+        "explicit_impact_terms": [],
+        "watch_context": [],
+        "watch_events": []
+      }
+    },
+    {
+      "title": "Elisa Industriq press releases (all businesses) public page changed",
+      "url": "https://www.elisaindustriq.com/resources/press-releases",
+      "published": "2026-12-31T16:30:29.169426+00:00",
+      "summary": "Detected page text change; inspect original to establish what changed.",
+      "source": "Elisa Industriq press releases (all businesses)",
+      "observed_change": true,
+      "classification": "WATCH",
+      "reason": "Page text changed; no substantive announcement has been verified.",
+      "possible_effect": null,
+      "proposed_move": null,
+      "target_segment": null,
+      "rule_version": "3.0",
+      "matched_signals": {
+        "competitors": [],
+        "ems_buyer_terms": [],
+        "oem_buyer_terms": [],
+        "contextual_buyer_terms": [],
+        "electronics_context": [],
+        "ecosystem": [],
+        "triggers": [],
+        "geography": {},
+        "global_terms": [],
+        "explicit_impact_terms": [],
+        "watch_context": [],
+        "watch_events": []
+      }
+    }
+  ],
+  "page_hashes": {
+    "https://www.elisaindustriq.com/calcuquote/who-we-are": "62b40d2b7dd1234085a8fb08a30649b0de1d75202393737113518bac0f2d0e29",
+    "https://www.innofour.com/solutions/manufacturing/bom-connnector/": "e55b12ffd01bbb3b713e0c5ccd1c2be8a9f946bd9c6d6de1f21addbaafb63851",
+    "https://www.elisaindustriq.com/calcuquote/solutions/quote": "5490ed38414ff449ce4edc71ca0c8e1a3943bd8f4a38d591f10d2c8ed6492717",
+    "https://www.elisaindustriq.com/calcuquote/solutions/integration": "17211c05436e50dd84f67d05079c3bf31f4d078e1101cdab6dec1e105a8d2c4d",
+    "https://www.elisaindustriq.com/calcuquote/partners": "5908e601f5b3f4c979fd91561d995fcb0dc8ce44215b3ab1648187db7b5b56b3",
+    "https://www.elisaindustriq.com/resources/news": "f8b41a7135f522b2802a14e794d82b2b76552e94bf60a74ab446997b644f7820",
+    "https://www.elisaindustriq.com/resources/press-releases": "32dbeadca87d48117ea07940e0d39828d31ad8d449504d92f7ac036534c144e4",
+    "https://circuit-byte.znt-richter.com/en/bom-connector-enterprise": "20e48a7f01bc0f704185dabb51fb48f6887a52f34d4535bb4bb333a74646e57e",
+    "https://www.znt-richter.com/en/blog": "0148e96fb176848d152fcb7b119554c8961718b6b8f5a40c10f5f2634344a41e"
+  }
+}
