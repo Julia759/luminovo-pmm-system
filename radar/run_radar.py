@@ -150,17 +150,23 @@ def page_snapshot(data):
         if len(b) < 12 or not PAGE_TERMS.search(b): continue
         normalized = ' '.join(b.casefold().split())
         digest = hashlib.sha256(normalized.encode()).hexdigest()
-        # Save only a bounded preview and fingerprint, not entire marketing pages.
-        out[digest] = b[:70]
+        # Store only fingerprints and matched generic topic labels; don't republish source copy.
+        out[digest] = ', '.join(sorted({m.group(0).casefold() for m in PAGE_TERMS.finditer(b)}))[:100]
         if len(out) >= 300: break
     return out
 
-def page_differences(old,new):
+def page_differences(old,new,data=None):
     added = sorted(set(new)-set(old))
     removed = sorted(set(old)-set(new))
+    preview = {}
+    if data is not None:
+        for b in content_blocks(data):
+            k=hashlib.sha256(' '.join(b.casefold().split()).encode()).hexdigest()
+            if k in added:
+                preview[k]=' '.join(b.split()[:8])
     return {'added_count':len(added),'removed_count':len(removed),
-            'added_examples':[new[k] for k in added[:2]],
-            'removed_examples':[old[k] for k in removed[:2]]}
+            'added_examples':[preview.get(k,new[k]) for k in added[:2]],
+            'removed_topics':[old[k] for k in removed[:2]]}
 
 def article_review(item):
     """Bounded public fetch. Never promote title/summary IGNORE or WATCH to ACT."""
@@ -362,7 +368,7 @@ def collect(sources, now, prior_pages, windows=None, snapshots=None):
                     if previous is None:
                         state = 'content_baseline'
                     else:
-                        diff = page_differences(previous,snap)
+                        diff = page_differences(previous,snap,data)
                         state = 'changed' if diff['added_count'] or diff['removed_count'] else 'unchanged'
                     snapshots[source['url']] = snap
                 pages[source['url']] = digest
