@@ -1,0 +1,217 @@
+{
+  "date": "2027-01-01",
+  "run_at": "2027-01-01T16:48:26.455643+00:00",
+  "mode": "live",
+  "method": "rule-based keywords; no LLM",
+  "rule_version": "3.0",
+  "run_kind": "daily",
+  "limitations": "Keyword rules use titles and short summaries, miss context and may misclassify; check original sources and make human judgments. RSS coverage is not exhaustive; undated items are excluded. Page changes are observations, not publication dates.",
+  "sources": [
+    {
+      "source": "Evertiq",
+      "status": "ok",
+      "entries": 10,
+      "today": 0,
+      "window_start": "2026-12-31T15:30:29.169426+00:00",
+      "in_window": 0,
+      "undated_or_invalid": 0
+    },
+    {
+      "source": "EMSNOW news",
+      "status": "ok",
+      "entries": 10,
+      "today": 0,
+      "window_start": "2026-12-31T15:30:29.169426+00:00",
+      "in_window": 0,
+      "undated_or_invalid": 0
+    },
+    {
+      "source": "Supply Chain Dive",
+      "status": "ok",
+      "entries": 10,
+      "today": 1,
+      "window_start": "2026-12-31T15:30:29.169426+00:00",
+      "in_window": 2,
+      "undated_or_invalid": 0
+    },
+    {
+      "source": "Elektronikpraxis",
+      "status": "ok",
+      "entries": 40,
+      "today": 0,
+      "window_start": "2026-12-31T15:30:29.169426+00:00",
+      "in_window": 0,
+      "undated_or_invalid": 0
+    },
+    {
+      "source": "CalcuQuote",
+      "status": "ok",
+      "page_state": "unchanged"
+    },
+    {
+      "source": "CircuitByte BOM Connector",
+      "status": "error",
+      "error": "URLError: <urlopen error timed out>"
+    },
+    {
+      "source": "CalcuQuote quoting product",
+      "status": "ok",
+      "page_state": "unchanged"
+    },
+    {
+      "source": "CalcuQuote integrations",
+      "status": "ok",
+      "page_state": "unchanged"
+    },
+    {
+      "source": "CalcuQuote partners",
+      "status": "ok",
+      "page_state": "unchanged"
+    },
+    {
+      "source": "Elisa Industriq news (all businesses)",
+      "status": "ok",
+      "page_state": "unchanged"
+    },
+    {
+      "source": "Elisa Industriq press releases (all businesses)",
+      "status": "ok",
+      "page_state": "unchanged"
+    },
+    {
+      "source": "CircuitByte BOM Connector Enterprise",
+      "status": "ok",
+      "page_state": "changed"
+    },
+    {
+      "source": "znt-Richter blog (all businesses)",
+      "status": "ok",
+      "page_state": "unchanged"
+    },
+    {
+      "source": "CalcuQuote official YouTube",
+      "status": "ok",
+      "entries": 15,
+      "today": 0,
+      "window_start": "2026-12-31T15:30:29.169426+00:00",
+      "in_window": 0,
+      "undated_or_invalid": 0
+    }
+  ],
+  "items": [
+    {
+      "title": "US to install 15% tariff on refined copper starting Jan. 1",
+      "url": "https://www.supplychaindive.com/news/us-to-install-15-tariff-on-refined-copper-starting-jan-1/886822/",
+      "published": "Thu, 31 Dec 2026 19:43:00 -0500",
+      "summary": "The levy, which will increase to 30% in 2028, is the latest step the White House is taking to address overreliance on imports of the metal, per a proclamation signed Wednesday.",
+      "source": "Supply Chain Dive",
+      "classification": "IGNORE",
+      "reason": "No supported competitor or target-buyer signal; ecosystem names alone do not qualify.",
+      "possible_effect": null,
+      "proposed_move": null,
+      "target_segment": null,
+      "rule_version": "3.0",
+      "matched_signals": {
+        "competitors": [],
+        "ems_buyer_terms": [],
+        "oem_buyer_terms": [],
+        "contextual_buyer_terms": [],
+        "electronics_context": [],
+        "ecosystem": [],
+        "triggers": [
+          "tariff"
+        ],
+        "geography": {
+          "US": [
+            "US"
+          ]
+        },
+        "global_terms": [],
+        "explicit_impact_terms": [],
+        "watch_context": [],
+        "watch_events": []
+      }
+    },
+    {
+      "title": "Trump hikes tariffs on cars, auto parts from Canada",
+      "url": "https://www.supplychaindive.com/news/trump-hikes-tariffs-on-cars-auto-parts-from-canada/886823/",
+      "published": "Thu, 31 Dec 2026 18:24:49 -0500",
+      "summary": "The president said he would increase levies to 35% on passenger vehicles and auto parts from the U.S.’ northern neighbor in a proclamation signed Thursday.",
+      "source": "Supply Chain Dive",
+      "classification": "IGNORE",
+      "reason": "No supported competitor or target-buyer signal; ecosystem names alone do not qualify.",
+      "possible_effect": null,
+      "proposed_move": null,
+      "target_segment": null,
+      "rule_version": "3.0",
+      "matched_signals": {
+        "competitors": [],
+        "ems_buyer_terms": [],
+        "oem_buyer_terms": [],
+        "contextual_buyer_terms": [],
+        "electronics_context": [],
+        "ecosystem": [],
+        "triggers": [
+          "tariffs"
+        ],
+        "geography": {
+          "US": [
+            "u.s."
+          ],
+          "North America": [
+            "canada"
+          ]
+        },
+        "global_terms": [],
+        "explicit_impact_terms": [],
+        "watch_context": [],
+        "watch_events": []
+      }
+    },
+    {
+      "title": "CircuitByte BOM Connector Enterprise public page changed",
+      "url": "https://circuit-byte.znt-richter.com/en/bom-connector-enterprise",
+      "published": "2027-01-01T16:48:26.455643+00:00",
+      "summary": "Detected page text change; inspect original to establish what changed.",
+      "source": "CircuitByte BOM Connector Enterprise",
+      "observed_change": true,
+      "classification": "WATCH",
+      "reason": "Page text changed; no substantive announcement has been verified.",
+      "possible_effect": null,
+      "proposed_move": null,
+      "target_segment": "EMS and OEM electronics buyers",
+      "rule_version": "3.0",
+      "matched_signals": {
+        "competitors": [
+          "circuitbyte",
+          "bom connector"
+        ],
+        "ems_buyer_terms": [],
+        "oem_buyer_terms": [],
+        "contextual_buyer_terms": [],
+        "electronics_context": [
+          "bom",
+          "circuitbyte"
+        ],
+        "ecosystem": [],
+        "triggers": [],
+        "geography": {},
+        "global_terms": [],
+        "explicit_impact_terms": [],
+        "watch_context": [],
+        "watch_events": []
+      }
+    }
+  ],
+  "page_hashes": {
+    "https://www.elisaindustriq.com/calcuquote/who-we-are": "62b40d2b7dd1234085a8fb08a30649b0de1d75202393737113518bac0f2d0e29",
+    "https://www.innofour.com/solutions/manufacturing/bom-connnector/": "e55b12ffd01bbb3b713e0c5ccd1c2be8a9f946bd9c6d6de1f21addbaafb63851",
+    "https://www.elisaindustriq.com/calcuquote/solutions/quote": "5490ed38414ff449ce4edc71ca0c8e1a3943bd8f4a38d591f10d2c8ed6492717",
+    "https://www.elisaindustriq.com/calcuquote/solutions/integration": "17211c05436e50dd84f67d05079c3bf31f4d078e1101cdab6dec1e105a8d2c4d",
+    "https://www.elisaindustriq.com/calcuquote/partners": "5908e601f5b3f4c979fd91561d995fcb0dc8ce44215b3ab1648187db7b5b56b3",
+    "https://www.elisaindustriq.com/resources/news": "f8b41a7135f522b2802a14e794d82b2b76552e94bf60a74ab446997b644f7820",
+    "https://www.elisaindustriq.com/resources/press-releases": "32dbeadca87d48117ea07940e0d39828d31ad8d449504d92f7ac036534c144e4",
+    "https://circuit-byte.znt-richter.com/en/bom-connector-enterprise": "866698a214f0b44834650b7d2e61cfdf420701c08db92f798183995e826339c2",
+    "https://www.znt-richter.com/en/blog": "0148e96fb176848d152fcb7b119554c8961718b6b8f5a40c10f5f2634344a41e"
+  }
+}
