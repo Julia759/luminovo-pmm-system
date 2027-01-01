@@ -20,3 +20,11 @@ The expanded radar checked 14 sources and ignored all five items. I asked a rese
 I broadened WATCH for contextual hardware manufacturing and supplier events while retaining the stricter ACT gate. Rolling source windows and separately labeled follow-ups reduce missed late publications; the original logs and human review remain unchanged.
 
 The live follow-up found one new article but still classified it IGNORE. A research agent found a relevant new Munich EMS business in the full article, not the feed summary. This shows why keyword expansion alone cannot solve the recall problem: feed summaries sometimes omit the buying context. Next I would test selective full-text retrieval before sending an alert.
+
+## Market radar: Day 4 (31 December 2026)
+
+All 14 sources responded, but six WATCH rows were related CalcuQuote/Elisa page changes, not six verified competitive events. A research-agent review found two buyer signals worth checking and one translated duplicate. I added selective article checks, content-level page diffs and grouping, conservative event deduplication, and CalcuQuote blog coverage. [Review and evidence](radar/reviews/2026-12-31.md).
+
+## Market radar: Day 5 (1 January 2027)
+
+The scheduled v3 run completed before the improvements were ready. It missed a refined-copper tariff with plausible downstream PCB cost exposure. I added a narrowly scoped upstream-material WATCH rule while keeping ACT strict. V4 runs as a separate follow-up; its first content snapshots are baselines, not new announcements. [Day 5 agent review](radar/reviews/2027-01-01.md).

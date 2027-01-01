@@ -68,5 +68,10 @@
     "name": "CalcuQuote official YouTube",
     "type": "rss",
     "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCjT-zuKbQPxu3vijex_1gAQ"
+  },
+  {
+    "name": "Elisa Industriq blog (CalcuQuote and electronics content)",
+    "type": "page",
+    "url": "https://www.elisaindustriq.com/resources/blog"
   }
 ]

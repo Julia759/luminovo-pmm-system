@@ -52,7 +52,7 @@ class RadarTests(unittest.TestCase):
             temp = Path(d)
             script = temp / 'run_radar.py'
             script.write_text(Path(r.__file__).read_text())
-            (temp / 'rules-v3.json').write_text((Path(r.__file__).parent / 'rules-v3.json').read_text())
+            (temp / 'rules-v4.json').write_text((Path(r.__file__).parent / 'rules-v4.json').read_text())
             now = datetime.now(timezone.utc).isoformat()
             fixture = temp / 'input.json'
             fixture.write_text(json.dumps([{'title': 'CalcuQuote launch', 'url': 'https://example.com/a?x=1', 'published': now}, {'title': 'Duplicate', 'url': 'https://example.com/a?x=2', 'published': now}]))
